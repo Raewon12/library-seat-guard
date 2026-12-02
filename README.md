@@ -51,8 +51,6 @@ SG90 서보모터, LED 4개(초록, 노랑, 빨강, 흰색)와 저항, 택트 �
 
 ![회로도](docs/circuit_diagram.png)
 
-<img src="docs/circuit_photo.jpg" width="360" alt="실제 회로">
-
 ## 파일 구성
 
 ```
@@ -62,7 +60,7 @@ tg.py             텔레그램 봇 알림 (글, 사진)
 web.py            플라스크 웹 서버
 templates/        학생용, 관리자용 HTML
 static/           MQTT로 화면을 갱신하는 자바스크립트
-docs/             구성도, 회로도, 사진
+docs/             구성도, 회로도, 웹 화면, 시연 구성
 ```
 
 ## 실행 방법
