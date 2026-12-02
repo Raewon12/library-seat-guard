@@ -1,0 +1,55 @@
+<!doctype html>
+<!-- =================================================================
+     admin.html - 관리자 페이지
+     - 좌석 상태와 센서 값(거리, 온도, 습도, 밝기, 스탠드)을 보여 준다.
+     - 반납 대상이 되면 웹캠으로 찍은 좌석 사진을 보여 준다.
+     - [강제 반납] 버튼으로 좌석을 빈 좌석으로 되돌린다.
+     - 자리 비움 경고 / 반납 처리 / 외출 허용 시간을 바꿀 수 있다.
+     실제 동작은 static/admin.js 가 MQTT로 처리한다.
+     ================================================================= -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>좌석 관리자</title>
+<!-- 브라우저용 MQTT(웹소켓) 라이브러리 -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/paho-mqtt/1.0.1/mqttws31.min.js"></script>
+<style>
+  body  { font-family: sans-serif; background: #f4f4f0; margin: 0; padding: 24px; color: #222; }
+  h1    { font-size: 22px; }
+  .card { background: #fff; border-radius: 16px; padding: 20px; max-width: 520px;
+          box-shadow: 0 2px 8px #0001; margin-bottom: 16px; }
+  #state { font-size: 24px; font-weight: bold; }
+  img   { max-width: 100%; border-radius: 12px; margin-top: 12px; }
+  button { font-size: 16px; padding: 10px 18px; border: 0; border-radius: 10px; cursor: pointer; }
+  #ret  { background: #c0392b; color: #fff; }   /* 강제 반납 버튼 */
+  #save { background: #3d5a80; color: #fff; }   /* 시간 저장 버튼 */
+  label { display: block; margin: 8px 0; }
+  input { width: 80px; font-size: 16px; padding: 4px; }
+  #conn { font-size: 12px; color: #888; }
+</style>
+</head>
+<body>
+<h1>좌석 관리자 페이지</h1>
+
+<!-- 좌석 상태, 반납 사진, 강제 반납 -->
+<div class="card">
+  <div>현재 상태: <span id="state">-</span></div>
+  <div id="info" style="color:#555;margin:6px 0"></div>
+  <div id="photoArea">반납 사진 없음</div>
+  <p><button id="ret">강제 반납</button></p>
+</div>
+
+<!-- 기준 시간 설정 -->
+<div class="card">
+  <b>기준 시간 설정 (초)</b>
+  <label>자리 비움 경고 <input id="warn" type="number"></label>
+  <label>반납 처리 <input id="retT" type="number"></label>
+  <label>외출 허용 <input id="out" type="number"></label>
+  <button id="save">저장</button>
+</div>
+
+<div id="conn"></div>
+<script src="/static/admin.js"></script>
+</body>
+</html>

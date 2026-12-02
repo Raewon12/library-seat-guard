@@ -1,0 +1,7 @@
+# 텔레그램 봇 토큰과 chat id: 절대 올리지 않는다
+tg_token.txt
+tg_chat.txt
+# 반납 사진
+static/photos/
+__pycache__/
+*.pyc

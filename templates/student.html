@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- =================================================================
+     student.html - 학생용 좌석 현황 페이지
+     좌석 상태(빈 좌석/사용 중/외출/자리 비움/반납 대상)와
+     좌석의 온도, 습도, 밝기를 실시간으로 보여 준다.
+     실시간 값은 static/student.js 가 MQTT로 받아서 채운다.
+     ================================================================= -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>열람석 좌석 현황</title>
+<!-- 브라우저에서 MQTT(웹소켓)를 쓰기 위한 Paho 자바스크립트 라이브러리 -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/paho-mqtt/1.0.1/mqttws31.min.js"></script>
+<style>
+  body  { font-family: sans-serif; background: #f4f4f0; margin: 0; padding: 24px; color: #222; }
+  h1    { font-size: 22px; }
+  .card { background: #fff; border-radius: 16px; padding: 20px; max-width: 420px;
+          box-shadow: 0 2px 8px #0001; }
+  /* 좌석 상태 표시 상자 - 배경색은 상태에 따라 자바스크립트가 바꾼다 */
+  .badge { font-size: 28px; font-weight: bold; padding: 14px; border-radius: 12px;
+           text-align: center; color: #fff; }
+  .row  { display: flex; gap: 12px; margin-top: 16px; }
+  .box  { flex: 1; background: #f4f4f0; border-radius: 12px; padding: 12px; text-align: center; }
+  .box b { display: block; font-size: 22px; }
+  #conn { font-size: 12px; color: #888; margin-top: 12px; }
+</style>
+</head>
+<body>
+<h1>도서관 열람석 · 1번 좌석</h1>
+<div class="card">
+  <!-- 좌석 상태 -->
+  <div id="badge" class="badge" style="background:#999">연결 중…</div>
+  <!-- 좌석 환경 정보 -->
+  <div class="row">
+    <div class="box">온도<b id="temp">-</b></div>
+    <div class="box">습도<b id="humi">-</b></div>
+    <div class="box">밝기<b id="lux">-</b></div>
+  </div>
+  <!-- MQTT 연결 상태 -->
+  <div id="conn"></div>
+</div>
+<script src="/static/student.js"></script>
+</body>
+</html>
